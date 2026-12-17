@@ -1,0 +1,26 @@
+Received: from out-26.smtp.github.com (out-26.smtp.github.com [192.30.252.209])
+ by mx.example.org (Postfix) with ESMTPS id 4Xyz for <analyst@example.org>; Mon, 15 Dec 2025 09:00:02 +0000 (UTC)
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=github.com; dkim=pass header.d=github.com; dmarc=pass header.from=github.com
+DKIM-Signature: v=1; a=rsa-sha256; d=github.com; s=pf2023; h=from:to:subject; bh=abc=; b=def=
+From: GitHub <noreply@github.com>
+To: analyst@example.org
+Subject: [GitHub] A new SSH key was added to your account
+Date: Mon, 15 Dec 2025 09:00:00 +0000
+Message-ID: <abc123@github.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--==_mimepart_abc"
+
+----==_mimepart_abc
+Content-Type: text/plain; charset=UTF-8
+
+Hey analyst! A new public key was added to your account. If you added it, you can ignore this.
+See https://github.com/settings/keys and https://docs.github.com/en/authentication
+Read more at https://www.google.com/search?q=ssh and https://docs.python.org/3/
+----==_mimepart_abc
+Content-Type: text/html; charset=UTF-8
+
+<html><body><p>Hey analyst! A new public key was added to your account.</p>
+<a href="https://github.com/settings/keys">github.com/settings/keys</a>
+<a href="https://docs.github.com/en/authentication">Docs</a>
+<img src="https://github.githubassets.com/images/email/global/octocat-logo.png"></body></html>
+----==_mimepart_abc--

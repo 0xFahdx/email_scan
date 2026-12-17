@@ -1,0 +1,8 @@
+{
+  "virustotal_api_key": "PUT_YOUR_VIRUSTOTAL_KEY_HERE",
+  "abuseipdb_api_key": "PUT_YOUR_ABUSEIPDB_KEY_HERE",
+  "mxtoolbox_api_key": "PUT_YOUR_MXTOOLBOX_KEY_HERE",
+  "vt_requests_per_minute": 4,
+  "vt_max_lookups_per_email": 8,
+  "cache_hours": 24
+}

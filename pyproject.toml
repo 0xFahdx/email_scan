@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phishscan"
+version = "2.0.0"
+description = "Phishing email analyzer for SOC analysts: verdict, attack type, IOCs and HTML report"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = []
+
+[project.optional-dependencies]
+msg = ["extract-msg>=0.48"]
+
+[project.scripts]
+phishscan = "phishscan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

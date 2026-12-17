@@ -1,0 +1,63 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-24.04]
+        python: ["3.9", "3.13"]
+        include:
+          - os: windows-2022
+            python: "3.8"
+          - os: ubuntu-22.04
+            python: "3.8"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Analyze the sample emails offline
+        run: python phishscan.py tests/samples --offline -o out
+
+  windows-shells:
+    name: Windows CMD + PowerShell
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: CMD
+        shell: cmd
+        run: |
+          py phishscan.py tests\samples\phish_m365_spoof.eml --offline -o "%RUNNER_TEMP%\out cmd" || exit /b 1
+          py phishscan.py --help || exit /b 1
+      - name: Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          python .\phishscan.py .\tests\samples\phish_malware_attachment.eml --offline -o "$env:RUNNER_TEMP\out ps"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: PowerShell 7 with spaces in the path
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'My Emails'
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          Copy-Item .\tests\samples\legit_github_notification.eml (Join-Path $dir 'GitHub notice.eml')
+          python .\phishscan.py (Join-Path $dir 'GitHub notice.eml') --offline -o (Join-Path $env:RUNNER_TEMP 'out ps7')
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: pip install gives a phishscan command
+        shell: pwsh
+        run: |
+          python -m pip install .
+          phishscan .\tests\samples\phish_m365_spoof.eml --offline -o (Join-Path $env:RUNNER_TEMP 'out pip')
+          if ($LASTEXITCODE -ne 0) { exit 1 }

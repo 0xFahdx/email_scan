@@ -1,0 +1,23 @@
+
+======================================================================
+ Analyzing: sample-1.eml
+======================================================================
+  From      : BANCO DO BRADESCO LIVELO<banco.bradesco@atendimento.com.br>
+  Subject   : CLIENTE PRIME - BRADESCO LIVELO: Seu cartão tem 92.990 pontos LIVELO expirando hoje!
+  Origin IP : 137.184.34.4  (HELO ubuntu-s-1vcpu-1gb-35gb-intel-sfo3-06)
+  Found     : 3 URL(s), 0 attachment(s), 3 public IP(s)
+
+  [High    ] Microsoft composite authentication failed (compauth=fail)
+             compauth=fail (Authentication-Results)
+  [High    ] Display name impersonates 'bradesco' but sender domain is not official
+             BANCO DO BRADESCO LIVELO<banco.bradesco@atendimento[.]com[.]br>
+  [Medium  ] Pressure / urgency language
+             hoje, expirando
+  [Low     ] Suspicious words in subject
+             CLIENTE PRIME - BRADESCO LIVELO: Seu cartão tem 92[.]990 pontos LIVELO expirando hoje!
+  [Low     ] Envelope sender (Return-Path) domain differs from From
+             root@ubuntu-s-1vcpu-1gb-35gb-intel-sfo3-06
+
+   VERDICT: SUSPICIOUS  (risk 54/100)   Suspicious. Needs manual review before anyone interacts with it.
+  TYPE: Impersonation (brand, sender-domain spoofing)  <- Display name impersonates 'bradesco' but sender domain is not official; Microsoft composite authentication failed (compauth=fail)
+  Report    : phishscan_results/sample-1_20261216-192222/report.html

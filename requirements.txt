@@ -1,0 +1,4 @@
+# PhishScan needs NO packages for normal use (Python 3.8+ standard library only).
+# Optional extras:
+extract-msg>=0.48   # only if you want to analyze Outlook .msg files directly
+certifi             # only if you get "SSL certificate" errors when calling the APIs

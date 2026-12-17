@@ -1,0 +1,36 @@
+
+======================================================================
+ Analyzing: sample-1.eml
+======================================================================
+  From      : BANCO DO BRADESCO LIVELO<banco.bradesco@atendimento.com.br>
+  Subject   : CLIENTE PRIME - BRADESCO LIVELO: Seu cartão tem 92.990 pontos LIVELO expirando hoje!
+  Origin IP : 137.184.34.4  (HELO ubuntu-s-1vcpu-1gb-35gb-intel-sfo3-06)
+  Found     : 3 URL(s), 0 attachment(s), 3 public IP(s)
+  VirusTotal: 4 lookup(s)
+    ip     137.184.34.4                                     malicious 0 / suspicious 1
+    domain atendimento.com.br                               malicious 0 / suspicious 1
+    domain blog1seguimentmydomaine2bra.me                   malicious 0 / suspicious 0
+    url    https://blog1seguimentmydomaine2bra.me/          malicious 0 / suspicious 0
+  AbuseIPDB: 137.184.34.4  score 0%, US, Data Center/Web Hosting/Transit, 0 reports
+  MXToolbox blacklist atendimento.com.br: 0 failed, 0 warnings 
+  MXToolbox dmarc     atendimento.com.br: 1 failed, 0 warnings 
+  MXToolbox spf       atendimento.com.br: 1 failed, 0 warnings 
+
+  [High    ] Microsoft composite authentication failed (compauth=fail)
+             compauth=fail (Authentication-Results)
+  [High    ] Display name impersonates 'bradesco' but sender domain is not official
+             BANCO DO BRADESCO LIVELO<banco.bradesco@atendimento[.]com[.]br>
+  [Medium  ] Pressure / urgency language
+             hoje, expirando
+  [Medium  ] Sender domain has no DMARC record - anyone can spoof it
+             atendimento[.]com[.]br
+  [Low     ] Suspicious words in subject
+             CLIENTE PRIME - BRADESCO LIVELO: Seu cartão tem 92[.]990 pontos LIVELO expirando hoje!
+  [Low     ] Envelope sender (Return-Path) domain differs from From
+             root@ubuntu-s-1vcpu-1gb-35gb-intel-sfo3-06
+  [Low     ] Sender domain has no SPF record
+             atendimento[.]com[.]br
+
+   VERDICT: MALICIOUS  (risk 65/100)   Very likely phishing / malicious. Do not click or reply. Quarantine and block the IOCs.
+  TYPE: Impersonation (brand, sender-domain spoofing)  <- Display name impersonates 'bradesco' but sender domain is not official; Microsoft composite authentication failed (compauth=fail)
+  Report    : phishscan_results/sample-1_20261216-192222/report.html
